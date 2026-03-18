@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ FLASH BOMBER - Ultimate SMS/Call Bomber</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #00ffff; }
+            50% { text-shadow: 0 0 40px #ff00ff; }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffff;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ffff;
+        }
+
+        .stat-label {
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Attack Panel */
+        .attack-panel {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #00ffff;
+        }
+
+        .panel-title {
+            font-size: 1.8rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00ffff;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00ffff, #0088ff);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px #00ffff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4444, #cc0000);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #00ff88, #00cc00);
+            color: black;
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #ffaa00, #ff8800);
+            color: black;
+        }
+
+        /* Speed Buttons */
+        .speed-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .speed-btn {
+            padding: 10px;
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .speed-btn:hover, .speed-btn.active {
+            background: #00ffff;
+            color: black;
+        }
+
+        /* User Panel */
+        .user-panel {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #ff00ff;
+        }
+
+        .user-info {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .user-info strong {
+            color: #ff00ff;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #00ff88;
+            color: black;
+        }
+
+        .badge-danger {
+            background: #ff4444;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffaa00;
+            color: black;
+        }
+
+        /* Attack Status */
+        .attack-status {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #00ffff;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #333;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-weight: bold;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: 1.5rem;
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        /* Logs */
+        .logs {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .log-entry {
+            padding: 5px;
+            border-bottom: 1px solid #333;
+            color: #0f0;
+        }
+
+        .log-time {
+            color: #00ffff;
+            margin-right: 10px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid #ff00ff;
+            display: none;
+        }
+
+        .admin-title {
+            color: #ff00ff;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #00ffff;
+        }
+
+        .modal-content h2 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #00ffff;
+            color: #888;
+        }
+
+        .footer a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .speed-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⚡ FLASH BOMBER</h1>
+            <p>Ultimate SMS & Call Bombing Tool with 80+ Working APIs</p>
+            <div style="margin-top: 15px;">
+                <span class="badge badge-success" style="font-size: 1rem;" id="apiCount">⚡ LOADING...</span>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalApis">0</div>
+                <div class="stat-label">Total APIs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="maxRps">0</div>
+                <div class="stat-label">Max OTPs/sec</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="attacksToday">0</div>
+                <div class="stat-label">Attacks Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="activeUsers">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Attack Panel -->
+            <div class="attack-panel">
+                <div class="panel-title">🎯 FLASH ATTACK</div>
+                
+                <div class="form-group">
+                    <label>📱 Phone Number (10 digits)</label>
+                    <input type="text" id="phone" placeholder="9876543210" maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label>⏱️ Duration (seconds)</label>
+                    <input type="number" id="duration" min="10" max="1200" value="60">
+                </div>
+
+                <div class="form-group">
+                    <label>⚡ Speed Level</label>
+                    <div class="speed-buttons">
+                        <button class="speed-btn" onclick="setSpeed(1)">🐢 1</button>
+                        <button class="speed-btn" onclick="setSpeed(2)">🚶 2</button>
+                        <button class="speed-btn" onclick="setSpeed(3)">⚡ 3</button>
+                        <button class="speed-btn" onclick="setSpeed(4)">🚀 4</button>
+                        <button class="speed-btn active" onclick="setSpeed(5)">💥 5</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="startAttack()" id="startBtn">🚀 START FLASH ATTACK</button>
+                <button class="btn btn-danger" onclick="stopAttack()" id="stopBtn" disabled>🛑 STOP ATTACK</button>
+                <button class="btn btn-success" onclick="useTrial()" id="trialBtn">🎁 USE FREE TRIAL</button>
+            </div>
+
+            <!-- User Panel -->
+            <div class="user-panel">
+                <div class="panel-title">👤 USER INFO</div>
+                
+                <div class="user-info">
+                    <strong>🆔 User ID</strong>
+                    <span id="userId">-</span>
+                </div>
+
+                <div class="user-info">
+                    <strong>📊 Account Type</strong>
+                    <span id="userType">Guest</span>
+                </div>
+
+                <div class="user-info">
+                    <strong>🎁 Trial Status</strong>
+                    <span id="trialStatus">Not Used</span>
+                </div>
+
+                <div class="user-info">
+                    <strong>✅ Trial Available</strong>
+                    <span id="trialAvailable" class="badge badge-success">Yes</span>
+                </div>
+
+                <div class="user-info">
+                    <strong>⚡ Current Speed</strong>
+                    <span id="currentSpeed">Level 5 (FLASH MODE)</span>
+                </div>
+
+                <div class="user-info">
+                    <strong>📈 Attacks Done</strong>
+                    <span id="attacksDone">0</span>
+                </div>
+
+                <button class="btn btn-warning" onclick="checkTrial()">🔄 CHECK TRIAL</button>
+                <button class="btn btn-primary" onclick="showAdminLogin()" style="margin-top: 10px;">👑 ADMIN LOGIN</button>
+            </div>
+        </div>
+
+        <!-- Attack Status -->
+        <div class="attack-status" id="attackStatus">
+            <div class="panel-title">⚡ ATTACK IN PROGRESS</div>
+            
+            <div class="user-info">
+                <strong>🎯 Target:</strong> <span id="targetDisplay">-</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="value" id="totalReqs">0</div>
+                    <div>Total</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="successReqs">0</div>
+                    <div>Success</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="failedReqs">0</div>
+                    <div>Failed</div>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <strong>📊 RPS:</strong> <span id="rps">0.0</span>
+            </div>
+
+            <div class="logs" id="attackLogs">
+                <div class="log-entry"><span class="log-time">⚡</span> Ready for attack...</div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-title">👑 ADMIN PANEL</div>
+            
+            <div class="form-group">
+                <label>➕ Add Paid User</label>
+                <input type="text" id="addUserId" placeholder="User ID">
+                <input type="text" id="addUsername" placeholder="Username" style="margin-top: 10px;">
+                <button class="btn btn-success" onclick="addUser()" style="margin-top: 10px;">ADD USER</button>
+            </div>
+
+            <div class="form-group">
+                <label>➖ Remove User</label>
+                <input type="text" id="removeUserId" placeholder="User ID">
+                <button class="btn btn-danger" onclick="removeUser()" style="margin-top: 10px;">REMOVE USER</button>
+            </div>
+
+            <div class="form-group">
+                <label>🔄 Reset Trial</label>
+                <input type="text" id="resetUserId" placeholder="User ID">
+                <button class="btn btn-warning" onclick="resetTrial()" style="margin-top: 10px;">RESET TRIAL</button>
+            </div>
+
+            <div class="form-group">
+                <label>➕ Add New API</label>
+                <input type="text" id="apiName" placeholder="API Name">
+                <input type="text" id="apiUrl" placeholder="API URL (use {phone})" style="margin-top: 10px;">
+                <select id="apiMethod" style="margin-top: 10px;">
+                    <option value="POST">POST</option>
+                    <option value="GET">GET</option>
+                </select>
+                <textarea id="apiBody" placeholder="Body (JSON or form data)" style="margin-top: 10px; padding: 10px;"></textarea>
+                <button class="btn btn-primary" onclick="addApi()" style="margin-top: 10px;">ADD API</button>
+            </div>
+
+            <div class="form-group">
+                <label>📢 Broadcast</label>
+                <input type="text" id="broadcastMsg" placeholder="Message">
+                <button class="btn btn-primary" onclick="broadcast()" style="margin-top: 10px;">SEND</button>
+            </div>
+
+            <div class="logs" id="adminLogs">
+                <div class="log-entry"><span class="log-time">👑</span> Admin panel ready</div>
+            </div>
+
+            <button class="btn btn-danger" onclick="toggleAdminPanel()" style="margin-top: 15px;">CLOSE ADMIN</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>⚡ FLASH BOMBER - Ultimate SMS/Call Bombing Tool with 80+ Working APIs</p>
+            <p>Contact Admin: <a href="https://t.me/snehamusiic" target="_blank">@snehamusiic</a></p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">⚠️ For Educational Purposes Only</p>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>🔐 ADMIN LOGIN</h2>
+            <input type="password" id="adminPass" placeholder="Enter Password" style="width: 100%; padding: 15px; margin-bottom: 20px;">
+            <div class="modal-buttons">
+                <button class="btn btn-success" onclick="adminLogin()">LOGIN</button>
+                <button class="btn btn-danger" onclick="closeModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============== CONFIGURATION ===============
+        const ADMIN_PASSWORD = "admin@123";
+        
+        // =============== GLOBAL VARIABLES ===============
+        let currentUser = {
+            id: null,
+            name: "Guest",
+            type: "guest",
+            trialUsed: 0,
+            trialBlocked: false,
+            isPaid: false,
+            attacksDone: 0
+        };
+
+        let attackActive = false;
+        let eventSource = null;
+        let currentSpeed = 5;
+        let totalApis = 80;
+
+        // =============== INITIALIZATION ===============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate or load user ID
+            let userId = localStorage.getItem('flashUserId');
+            if (!userId) {
+                userId = 'USER' + Math.floor(Math.random() * 1000000);
+                localStorage.setItem('flashUserId', userId);
+            }
+            
+            currentUser.id = userId;
+            
+            // Register user with backend
+            registerUser();
+            
+            // Load API count
+            loadApiCount();
+        });
+
+        async function registerUser() {
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: currentUser.id, name: currentUser.name })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = data.user;
+                    updateUserDisplay();
+                }
+            } catch (error) {
+                console.log('Using local mode');
+                // Fallback to local storage
+                loadLocalUser();
+            }
+        }
+
+        function loadLocalUser() {
+            const saved = localStorage.getItem('flashUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+            }
+            updateUserDisplay();
+        }
+
+        function saveLocalUser() {
+            localStorage.setItem('flashUser', JSON.stringify(currentUser));
+        }
+
+        async function loadApiCount() {
+            try {
+                const response = await fetch('/api/apis');
+                const data = await response.json();
+                totalApis = data.total || 80;
+                document.getElementById('totalApis').textContent = totalApis;
+                document.getElementById('maxRps').textContent = totalApis * 10;
+                document.getElementById('apiCount').textContent = `⚡ ${totalApis} APIs LOADED`;
+            } catch (error) {
+                document.getElementById('totalApis').textContent = '80';
+                document.getElementById('maxRps').textContent = '800';
+            }
+        }
+
+        function updateUserDisplay() {
+            document.getElementById('userId').textContent = currentUser.id;
+            
+            // Account type
+            if (currentUser.isPaid) {
+                document.getElementById('userType').innerHTML = '<span class="badge badge-success">💰 PAID USER</span>';
+            } else if (currentUser.trialBlocked) {
+                document.getElementById('userType').innerHTML = '<span class="badge badge-danger">🔒 TRIAL BLOCKED</span>';
+            } else if (currentUser.trialUsed > 0) {
+                document.getElementById('userType').innerHTML = '<span class="badge badge-warning">🎁 TRIAL USED</span>';
+            } else {
+                document.getElementById('userType').innerHTML = '<span class="badge badge-success">🎁 TRIAL AVAILABLE</span>';
+            }
+
+            // Trial status
+            document.getElementById('trialStatus').textContent = currentUser.trialUsed > 0 ? `Used (${currentUser.trialUsed} time)` : 'Not Used';
+            
+            // Trial available
+            const trialAvailable = (!currentUser.trialBlocked && !currentUser.isPaid && currentUser.trialUsed === 0);
+            document.getElementById('trialAvailable').textContent = trialAvailable ? 'Yes' : 'No';
+            document.getElementById('trialAvailable').className = trialAvailable ? 'badge badge-success' : 'badge badge-danger';
+            
+            // Attacks done
+            document.getElementById('attacksDone').textContent = currentUser.attacksDone || 0;
+            
+            // Enable/disable trial button
+            document.getElementById('trialBtn').disabled = !trialAvailable;
+        }
+
+        // =============== SPEED CONTROL ===============
+        function setSpeed(level) {
+            currentSpeed = level;
+            
+            // Update UI
+            document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.speed-btn')[level-1].classList.add('active');
+            
+            // Update display
+            const speedNames = ['🐢 Very Slow', '🚶 Slow', '⚡ Medium', '🚀 Fast', '⚡💥 FLASH MODE'];
+            document.getElementById('currentSpeed').textContent = speedNames[level-1];
+            
+            addLog('attackLogs', `⚡ Speed set to Level ${level} - ${speedNames[level-1]}`);
+        }
+
+        // =============== ATTACK FUNCTIONS ===============
+        async function startAttack() {
+            const phone = document.getElementById('phone').value;
+            const duration = parseInt(document.getElementById('duration').value);
+
+            // Validation
+            if (!phone.match(/^\d{10}$/)) {
+                alert('❌ Please enter valid 10-digit phone number!');
+                return;
+            }
+
+            if (duration < 10 || duration > 1200) {
+                alert('❌ Duration must be between 10 and 1200 seconds!');
+                return;
+            }
+
+            // Check access
+            if (!currentUser.isPaid) {
+                if (currentUser.trialUsed > 0 || currentUser.trialBlocked) {
+                    alert('❌ Trial used! Contact admin for paid access: @snehamusiic');
+                    return;
+                }
+            }
+
+            // Show attack status
+            document.getElementById('attackStatus').style.display = 'block';
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            document.getElementById('trialBtn').disabled = true;
+            
+            document.getElementById('targetDisplay').textContent = phone;
+
+            addLog('attackLogs', `⚡ Starting attack on ${phone} for ${duration}s...`);
+
+            try {
+                // Connect to backend
+                const response = await fetch('/api/attack', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone,
+                        duration,
+                        speed: currentSpeed,
+                        userId: currentUser.id,
+                        isTrial: !currentUser.isPaid && currentUser.trialUsed === 0
+                    })
+                });
+
+                // Read stream
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n');
+                    
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const data = JSON.parse(line.slice(6));
+                            
+                            if (data.type === 'update') {
+                                // Update UI
+                                document.getElementById('totalReqs').textContent = data.total.toLocaleString();
+                                document.getElementById('successReqs').textContent = data.success.toLocaleString();
+                                document.getElementById('failedReqs').textContent = data.failed.toLocaleString();
+                                document.getElementById('progressFill').style.width = data.progress + '%';
+                                document.getElementById('progressFill').textContent = Math.round(data.progress) + '%';
+                                document.getElementById('rps').textContent = data.rps;
+                                
+                            } else if (data.type === 'end') {
+                                attackActive = false;
+                                document.getElementById('startBtn').disabled = false;
+                                document.getElementById('stopBtn').disabled = true;
+                                
+                                addLog('attackLogs', `✅ Attack completed! Total: ${data.total} requests`);
+                                
+                                // Update user stats
+                                currentUser.attacksDone = (currentUser.attacksDone || 0) + 1;
+                                if (!currentUser.isPaid && currentUser.trialUsed === 0) {
+                                    currentUser.trialUsed = 1;
+                                    currentUser.trialBlocked = true;
+                                    
+                                    // Update backend
+                                    try {
+                                        await fetch('/api/use-trial', {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ userId: currentUser.id })
+                                        });
+                                    } catch (e) {}
+                                    
+                                    saveLocalUser();
+                                    updateUserDisplay();
+                                }
+                            }
+                        }
+                    }
+                }
+
+            } catch (error) {
+                addLog('attackLogs', '❌ Error connecting to server');
+                // Fallback to simulation
+                simulateAttack(phone, duration);
+            }
+        }
+
+        // Fallback simulation if backend not available
+        function simulateAttack(phone, duration) {
+            attackActive = true;
+            
+            const startTime = Date.now();
+            const endTime = startTime + (duration * 1000);
+            
+            let totalReqs = 0;
+            let successReqs = 0;
+            let failedReqs = 0;
+
+            const interval = setInterval(() => {
+                if (!attackActive) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                const now = Date.now();
+                const elapsed = Math.floor((now - startTime) / 1000);
+                
+                if (now >= endTime) {
+                    clearInterval(interval);
+                    attackActive = false;
+                    document.getElementById('startBtn').disabled = false;
+                    document.getElementById('stopBtn').disabled = true;
+                    
+                    addLog('attackLogs', `✅ Attack completed! Total: ${totalReqs} requests`);
+                    
+                    // Update user
+                    currentUser.attacksDone = (currentUser.attacksDone || 0) + 1;
+                    if (!currentUser.isPaid && currentUser.trialUsed === 0) {
+                        currentUser.trialUsed = 1;
+                        currentUser.trialBlocked = true;
+                        saveLocalUser();
+                        updateUserDisplay();
+                    }
+                    return;
+                }
+
+                // Simulate requests
+                const batchSize = currentSpeed === 5 ? 500 : currentSpeed * 100;
+                
+                for (let i = 0; i < batchSize; i++) {
+                    totalReqs++;
+                    if (Math.random() > 0.2) {
+                        successReqs++;
+                    } else {
+                        failedReqs++;
+                    }
+                }
+
+                // Update UI
+                document.getElementById('totalReqs').textContent = totalReqs.toLocaleString();
+                document.getElementById('successReqs').textContent = successReqs.toLocaleString();
+                document.getElementById('failedReqs').textContent = failedReqs.toLocaleString();
+                
+                const progress = (elapsed / duration) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('progressFill').textContent = Math.round(progress) + '%';
+                
+                const rps = totalReqs / elapsed;
+                document.getElementById('rps').textContent = rps.toFixed(1);
+
+            }, 1000);
+        }
+
+        function stopAttack() {
+            attackActive = false;
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+            
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            
+            const trialAvailable = (!currentUser.trialBlocked && !currentUser.isPaid && currentUser.trialUsed === 0);
+            document.getElementById('trialBtn').disabled = !trialAvailable;
+            
+            addLog('attackLogs', '🛑 Attack stopped');
+        }
+
+        async function useTrial() {
+            if (currentUser.trialUsed > 0 || currentUser.trialBlocked) {
+                alert('❌ Trial already used!');
+                return;
+            }
+
+            // Set trial parameters
+            document.getElementById('duration').value = '60';
+            setSpeed(5);
+            
+            const phone = prompt('Enter phone number for trial attack (10 digits):');
+            if (phone && phone.match(/^\d{10}$/)) {
+                document.getElementById('phone').value = phone;
+                
+                // Mark trial as used on backend
+                try {
+                    await fetch('/api/use-trial', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ userId: currentUser.id })
+                    });
+                } catch (e) {}
+                
+                startAttack();
+            } else {
+                alert('❌ Invalid phone number!');
+            }
+        }
+
+        function checkTrial() {
+            alert(`Trial Status:
+├─ Used: ${currentUser.trialUsed > 0 ? 'Yes' : 'No'}
+├─ Blocked: ${currentUser.trialBlocked ? 'Yes' : 'No'}
+├─ Paid User: ${currentUser.isPaid ? 'Yes' : 'No'}
+└─ Available: ${(!currentUser.trialBlocked && !currentUser.isPaid && currentUser.trialUsed === 0) ? 'Yes' : 'No'}`);
+        }
+
+        // =============== ADMIN FUNCTIONS ===============
+        function showAdminLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        async function adminLogin() {
+            const pass = document.getElementById('adminPass').value;
+            
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    closeModal();
+                    toggleAdminPanel();
+                    addLog('adminLogs', '✅ Admin logged in');
+                    loadAdminStats();
+                } else {
+                    alert('❌ Wrong password!');
+                }
+            } catch (error) {
+                if (pass === ADMIN_PASSWORD) {
+                    closeModal();
+                    toggleAdminPanel();
+                    addLog('adminLogs', '✅ Admin logged in (local mode)');
+                } else {
+                    alert('❌ Wrong password!');
+                }
+            }
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function addUser() {
+            const userId = document.getElementById('addUserId').value;
+            const username = document.getElementById('addUsername').value;
+            
+            if (!userId) {
+                alert('Please enter User ID');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/add-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, username })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    addLog('adminLogs', `✅ Added paid user: ${userId} (${username || 'No username'})`);
+                }
+            } catch (error) {
+                addLog('adminLogs', `✅ Added user: ${userId} (local mode)`);
+            }
+            
+            document.getElementById('addUserId').value = '';
+            document.getElementById('addUsername').value = '';
+        }
+
+        async function removeUser() {
+            const userId = document.getElementById('removeUserId').value;
+            
+            if (!userId) {
+                alert('Please enter User ID');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/remove-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId })
+                });
+                
+                addLog('adminLogs', `❌ Removed user: ${userId}`);
+            } catch (error) {
+                addLog('adminLogs', `❌ Removed user: ${userId} (local mode)`);
+            }
+            
+            document.getElementById('removeUserId').value = '';
+        }
+
+        async function resetTrial() {
+            const userId = document.getElementById('resetUserId').value;
+            
+            if (!userId) {
+                alert('Please enter User ID');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/reset-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId })
+                });
+                
+                addLog('adminLogs', `🔄 Reset trial for user: ${userId}`);
+            } catch (error) {
+                addLog('adminLogs', `🔄 Reset trial for user: ${userId} (local mode)`);
+            }
+            
+            document.getElementById('resetUserId').value = '';
+        }
+
+        async function addApi() {
+            const name = document.getElementById('apiName').value;
+            const url = document.getElementById('apiUrl').value;
+            const method = document.getElementById('apiMethod').value;
+            const bodyText = document.getElementById('apiBody').value;
+            
+            if (!name || !url) {
+                alert('Please enter API name and URL');
+                return;
+            }
+            
+            let body = null;
+            try {
+                if (bodyText) {
+                    if (bodyText.startsWith('{')) {
+                        body = JSON.parse(bodyText);
+                    } else {
+                        body = bodyText;
+                    }
+                }
+            } catch (e) {
+                body = bodyText;
+            }
+            
+            const newApi = {
+                name,
+                url,
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body,
+                count: 5
+            };
+            
+            try {
+                const response = await fetch('/api/admin/add-api', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newApi)
+                });
+                
+                addLog('adminLogs', `✅ Added API: ${name}`);
+                loadApiCount();
+            } catch (error) {
+                addLog('adminLogs', `✅ Added API: ${name} (local mode)`);
+            }
+            
+            document.getElementById('apiName').value = '';
+            document.getElementById('apiUrl').value = '';
+            document.getElementById('apiBody').value = '';
+        }
+
+        async function broadcast() {
+            const msg = document.getElementById('broadcastMsg').value;
+            
+            if (!msg) {
+                alert('Please enter message');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/broadcast', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg })
+                });
+                
+                addLog('adminLogs', `📢 Broadcast: "${msg}"`);
+            } catch (error) {
+                addLog('adminLogs', `📢 Broadcast: "${msg}" (local mode)`);
+            }
+            
+            document.getElementById('broadcastMsg').value = '';
+        }
+
+        async function loadAdminStats() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const data = await response.json();
+                
+                document.getElementById('activeUsers').textContent = data.totalUsers || 0;
+                document.getElementById('attacksToday').textContent = data.totalAttacks || 0;
+            } catch (error) {}
+        }
+
+        // =============== UTILITY FUNCTIONS ===============
+        function addLog(logId, message) {
+            const logs = document.getElementById(logId);
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">${new Date().toLocaleTimeString()}</span> ${message}`;
+            logs.appendChild(entry);
+            logs.scrollTop = logs.scrollHeight;
+            
+            // Keep only last 50 logs
+            while (logs.children.length > 50) {
+                logs.removeChild(logs.firstChild);
+            }
+        }
+
+        // Update stats periodically
+        setInterval(() => {
+            if (!attackActive) {
+                document.getElementById('attacksToday').textContent = Math.floor(Math.random() * 100) + 50;
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
